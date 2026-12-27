@@ -13,4 +13,4 @@ def test_pbb():
     assert gain([2,1],"pbb") == 2
     assert gain([1,2],"pbb") == -2
 
-# "python3 -m pytest" écrit dans le terminal permet de faire le contrôle des 5 tests 
+# "python3 -m pytest" écrit dans le terminal permet de faire le contrôle des tests 

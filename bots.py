@@ -15,3 +15,5 @@ def bot_bluffeur(carte,historique):
             return "p"
     else : 
         return "b"
+
+    

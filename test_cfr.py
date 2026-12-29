@@ -1,4 +1,5 @@
 from cfr import strategie
+from cfr import valeur
 def test_strategie ():
     assert strategie([-5,-5]) == (0.5,0.5)
     assert strategie([0,0]) == (0.5,0.5)
@@ -8,6 +9,10 @@ def test_strategie ():
 def test_strategie_memoire():
     regrets=[2,-5]
     strategie(regrets)
-    assert regrets == [2,-5] # vérifier que la fonction strategie ne modifie pas la liste de regrets initiale 
+    assert regrets == [2,-5] # vérifier que la fonction strategie ne modifie pas la liste de regrets initiale
+def test_valeur():
+    assert valeur([2, 1],"pb",{}) == 0.5
+    assert valeur([3, 1],"",{}) == 1.125
+    assert valeur([1, 3],"",{}) == -0.875
 
 # "python3 -m pytest" écrit dans le terminal permet de faire le contrôle des tests

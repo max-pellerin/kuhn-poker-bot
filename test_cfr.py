@@ -1,5 +1,6 @@
 from cfr import strategie
 from cfr import valeur
+from cfr import cfr
 def test_strategie ():
     assert strategie([-5,-5]) == (0.5,0.5)
     assert strategie([0,0]) == (0.5,0.5)
@@ -14,5 +15,9 @@ def test_valeur():
     assert valeur([2, 1],"pb",{}) == 0.5
     assert valeur([3, 1],"",{}) == 1.125
     assert valeur([1, 3],"",{}) == -0.875
+def test_cfr():
+    assert cfr([2, 1],"pb",{}) == 0.5
+    assert cfr([3, 1],"",{}) == 1.125
+    assert cfr([1, 3],"",{}) == -0.875
 
 # "python3 -m pytest" écrit dans le terminal permet de faire le contrôle des tests

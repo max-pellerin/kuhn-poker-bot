@@ -16,8 +16,8 @@ def test_valeur():
     assert valeur([3, 1],"",{}) == 1.125
     assert valeur([1, 3],"",{}) == -0.875
 def test_cfr():
-    assert cfr([2, 1],"pb",{}) == 0.5
-    assert cfr([3, 1],"",{}) == 1.125
-    assert cfr([1, 3],"",{}) == -0.875
+    assert cfr([2, 1],"pb",{},1,1) == 0.5
+    assert cfr([3, 1],"",{},1,1) == 1.125
+    assert cfr([1, 3],"",{},1,1) == -0.875
 
 # "python3 -m pytest" écrit dans le terminal permet de faire le contrôle des tests

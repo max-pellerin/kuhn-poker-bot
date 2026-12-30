@@ -33,7 +33,7 @@ def valeur(cartes,historique,memoire):
 # Le joueur ne triche pas car strategie calcule ses probabilités uniquement à partir des regrets de sa situation (la clé : sa carte et l'historique). Les deux cartes ne servent qu'à calculer le gain.
 # On parle de moyenne car les actions à venir sont incertaines : chacun joue « p » ou « b » avec une certaine probabilité.
 
-def cfr(cartes,historique,memoire,proba1,proba2): #proba1 est la probabilité que le joueur 1 avait de choisir l'action qu'il a réalisé en fonction de sa stratégie et donc notamment les regrets
+def cfr(cartes,historique,memoire,proba1,proba2,cumul): #proba1 est la probabilité que le joueur 1 avait de choisir l'action qu'il a réalisé en fonction de sa stratégie et donc notamment les regrets
     if historique in ["pbp", "bp", "pp", "bb", "pbb"]: 
         return gain(cartes,historique)
     if len(historique)%2==0:
@@ -42,12 +42,18 @@ def cfr(cartes,historique,memoire,proba1,proba2): #proba1 est la probabilité qu
         joueur=cartes[1]
     cle= str(joueur) + historique # décrit ce qu'il voit : sa carte et l'historique
     probabilités = strategie(memoire.get(cle,[0, 0])) # méthode permettant de chercher la valeur associée à une clé dans un dictionnaire et de renvoyer une solution de secours si elle n'existe pas 
+    if cle not in cumul :
+            cumul[cle]=[0, 0]
     if joueur == cartes[0]:
-        valeur_p = cfr(cartes, historique + "p", memoire, proba1 * probabilités[0], proba2)  # le gain moyen du joueur 1 si celui dont c'est le tour joue « p »
-        valeur_b = cfr(cartes, historique + "b", memoire, proba1 * probabilités[1], proba2)  # le gain moyen du joueur 1 si celui dont c'est le tour joue « b »
+        cumul[cle][0] += proba1 * probabilités[0]
+        cumul[cle][1] += proba1 * probabilités[1]
+        valeur_p = cfr(cartes, historique + "p", memoire, proba1 * probabilités[0], proba2,cumul)  # le gain moyen du joueur 1 si celui dont c'est le tour joue « p »
+        valeur_b = cfr(cartes, historique + "b", memoire, proba1 * probabilités[1], proba2,cumul)  # le gain moyen du joueur 1 si celui dont c'est le tour joue « b »
     else :
-        valeur_p = cfr(cartes, historique + "p", memoire, proba1, proba2 * probabilités[0])
-        valeur_b = cfr(cartes, historique + "b", memoire, proba1, proba2 * probabilités[1])
+        cumul[cle][0] += proba2 * probabilités[0]
+        cumul[cle][1] += proba2 * probabilités[1]
+        valeur_p = cfr(cartes, historique + "p", memoire, proba1, proba2 * probabilités[0],cumul)
+        valeur_b = cfr(cartes, historique + "b", memoire, proba1, proba2 * probabilités[1],cumul)
     moyenne= valeur_p*probabilités[0] + valeur_b*probabilités[1]
     if joueur == cartes[0]:
         regret_p = (valeur_p - moyenne)*proba2
@@ -66,12 +72,22 @@ def cfr(cartes,historique,memoire,proba1,proba2): #proba1 est la probabilité qu
 # On parle de moyenne car les actions à venir sont incertaines : chacun joue « p » ou « b » avec une certaine probabilité.
 
 def entrainer(n):
-    memoire= {}
-    total=0
+    memoire = {}
+    cumul = {}
+    total = 0
     distributions = [[1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2]]
     for k in range(n):
-        for i in distributions :
-            total+=cfr(i,"",memoire,1,1)
-    return memoire, total/(6*n)
+        for cartes in distributions:
+            total += cfr(cartes, "", memoire, 1, 1, cumul)
+    return memoire, cumul, total/(6*n)
+
+
+def strategie_moyenne(cumul):
+    resultat = {}
+    for cle in cumul:
+        somme = cumul[cle][0] + cumul[cle][1]
+        resultat[cle] = [cumul[cle][0]/somme, cumul[cle][1]/somme]
+    return resultat
+
 
 

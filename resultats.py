@@ -6,9 +6,9 @@ from cfr import entrainer
 from cfr import strategie_moyenne
 from bot_cfr import creer_bot_cfr
 
-#print(duel(bot_bluffeur,bot_prudent,100000))
-#print(duel(bot_prudent,bot_aleatoire,100000))
-#print(duel(bot_bluffeur,bot_aleatoire,100000))
+print(duel(bot_bluffeur,bot_prudent,100000))
+print(duel(bot_prudent,bot_aleatoire,100000))
+print(duel(bot_bluffeur,bot_aleatoire,100000))
 
 memoire, cumul, moyenne = entrainer(100000)
 moyennes = strategie_moyenne(cumul)

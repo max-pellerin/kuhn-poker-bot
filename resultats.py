@@ -10,7 +10,7 @@ from bot_cfr import creer_bot_cfr
 #print(duel(bot_prudent,bot_aleatoire,100000))
 #print(duel(bot_bluffeur,bot_aleatoire,100000))
 
-memoire, cumul, moyenne = entrainer(1000)
+memoire, cumul, moyenne = entrainer(100000)
 moyennes = strategie_moyenne(cumul)
 bot =creer_bot_cfr(moyennes)
 print(duel(bot,bot_prudent,100000))
